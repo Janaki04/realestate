@@ -6,6 +6,8 @@ import AgentProfile from './AgentProfile';
 import Testimonials from './Testimonials';
 import Footer from '../components/Footer';
 import image1 from "../assets/image1.jpg";
+import { Moon,MoveDown } from 'lucide-react';
+
 
 export default function Hero({ darkMode }) {
   return (
@@ -68,8 +70,8 @@ export default function Hero({ darkMode }) {
               darkMode ? 'text-slate-100' : 'text-amber-50'
             }`}
           >
-            Find Your Place <br />
-            <span className="text-white">In The Sun</span>
+            IT'S TIME TO FIND YOUR <br />
+            <span className="text-white">DREAM HOME ESTATE</span>
           </motion.h1>
           
           <motion.p 
@@ -80,7 +82,7 @@ export default function Hero({ darkMode }) {
               darkMode ? 'text-slate-400' : 'text-slate-200/90'
             }`}
           >
-            A curated boutique collection of verified, luxury residences in the heart of metropolitan Los Angeles.
+           We are here ready to help you to do all things related with realizing your dream home in Hyderabad.
           </motion.p>
 
           <motion.div
@@ -90,12 +92,12 @@ export default function Hero({ darkMode }) {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
           >
-            <button className={`font-bold text-sm tracking-wide px-8 py-4 rounded-full shadow-xl transition-all uppercase ${
+            <button className={`font-bold flex text-sm tracking-wide px-8 py-4 rounded-full shadow-xl transition-all uppercase ${
               darkMode 
                 ? 'bg-indigo-600 text-white hover:bg-indigo-500' 
                 : 'bg-white text-slate-900 hover:bg-slate-100'
             }`}>
-              Explore More
+              Explore More<span><MoveDown/></span>
             </button>
           </motion.div>
         </main>
@@ -122,7 +124,6 @@ export default function Hero({ darkMode }) {
         </footer>
       </div>
 
-      {/* --- EXTERNAL SUB-SECTIONS COMPONENT BLOCK WITH EXPLICIT NAVIGATION IDS --- */}
       <div className="w-full relative z-20">
         <div id="listings">
           <PropertySearch darkMode={darkMode} />

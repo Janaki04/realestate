@@ -1,6 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Sun, Moon } from 'lucide-react';
+import { Phone, Sun, Moon,MoveDown } from 'lucide-react';
 import { useState } from 'react';
+import logo from "../assets/logoo.png"
+
 
 function Header({ darkMode, setDarkMode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -18,14 +20,7 @@ function Header({ darkMode, setDarkMode }) {
       darkMode ? 'bg-slate-950/90 border-slate-800 text-white' : 'bg-white/90 border-slate-100 text-slate-800'
     }`}>
       <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
-        
-        <div className={`flex items-center gap-2 p-2.5 rounded-xl cursor-pointer transition-colors ${
-          darkMode ? 'text-indigo-400 bg-white/5 hover:bg-white/10' : 'text-indigo-600 bg-indigo-50 hover:bg-indigo-100'
-        }`}>
-          <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2z"/>
-          </svg>
-        </div>
+        <img src={logo} alt="Logo" className="w-18 h-16" />
 
         <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
           {navItems.map((item) => (

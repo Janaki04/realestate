@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Mail, Award, ShieldCheck, Star, ArrowUpRight, MessageSquare, CheckCircle2, User } from 'lucide-react';
+import { toast } from "react-toastify";
+
 
 const PROFILES = [
   {
@@ -46,6 +48,7 @@ export default function AgentProfile({ darkMode }) {
     e.preventDefault();
     if (formData.name && formData.email) {
       setFormSubmitted(true);
+      toast.success("Inquiry Submitted Successfully! Our team will respond shortly.");
     }
   };
 
@@ -66,7 +69,7 @@ export default function AgentProfile({ darkMode }) {
             <h2 className={`text-start text-3xl font-black tracking-tight transition-colors duration-300 ${
               darkMode ? 'text-white' : 'text-slate-800'
             }`}>
-              Direct Representation
+              Agent/Owner
             </h2>
           </div>
 
@@ -137,7 +140,7 @@ export default function AgentProfile({ darkMode }) {
                 {currentProfile.name} 
                 <ShieldCheck className="w-5 h-5 text-indigo-400" />
               </h3>
-              <p className={`text-start flex w-content text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md inline-block ${
+              <p className={`text-start w-fit flex w-content text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md inline-block ${
                 darkMode ? 'bg-indigo-950/60 text-indigo-300' : 'bg-indigo-50 text-indigo-600'
               }`}>
                 {currentProfile.tagline}

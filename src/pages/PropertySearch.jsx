@@ -94,19 +94,11 @@ const INITIAL_PROPERTIES = [
 ];
 
 const MAP_MARKERS = [
-  { id: 1, price: "720K", top: "33%", left: "58%" },
-  { id: 2, price: "155K", top: "55%", left: "61%", isFeatured: true },
-  { id: 3, price: "357K", top: "63%", left: "74%" },
-  { id: 4, price: "98K", top: "40%", left: "71%" },
-  { id: 5, price: "328K", top: "46%", left: "77%" },
-  { id: 6, price: "108K", top: "50%", left: "70%" },
-  { id: 7, price: "128K", top: "53%", left: "73%" },
-  { id: 8, price: "407K", top: "57%", left: "66%" },
-  { id: 9, price: "101K", top: "56%", left: "77%" },
-  { id: 10, price: "121K", top: "63%", left: "62%" },
-  { id: 11, price: "999K", top: "65%", left: "68%" },
-  { id: 12, price: "383K", top: "69%", left: "59%" },
-  { id: 13, price: "333K", top: "67%", left: "77%" },
+  { id: 1, price: "720K", top: "35%", left: "42%" },
+  { id: 2, price: "155K", top: "55%", left: "61%" },
+  { id: 3, price: "357K", top: "43%", left: "74%" },
+  { id: 4, price: "155K", top: "68%", left: "32%" },
+  { id: 5, price: "357K", top: "25%", left: "55%" },
 ];
 
 export default function PropertySearch({ darkMode }) {
@@ -141,11 +133,11 @@ export default function PropertySearch({ darkMode }) {
   }, [selectedProperty]);
 
   return (
-    <div className={`transition-colors duration-300 font-oswald antialiased p-2 md:p-4 md:px-6 lg:p-6 ${
+    <div className={`transition-colors duration-300 font-sans antialiased p-2 md:p-4 md:px-6 lg:p-6 ${
       darkMode ? 'bg-slate-950 text-slate-100' : 'bg-[#f8fafc] text-[#2d3748]'
     }`}>
       <div>
-        <h2 className={`text-start text-3xl md:text-4xl pb-3 font-black tracking-tight mt-3 transition-colors duration-300 ${
+        <h2 className={`text-start text-3xl md:text-4xl pb-3 font-black tracking-tight mt-3 uppercase transition-colors duration-300 ${
           darkMode ? 'text-white' : 'text-slate-800'
         }`}>
           Property Listing
@@ -188,12 +180,12 @@ export default function PropertySearch({ darkMode }) {
             <div className="mb-6 flex items-baseline justify-between">
               <div>
                 <span className="flex text-xs font-bold text-slate-400 uppercase tracking-wider">
-                  <span className="text-indigo-500 mr-1">{filteredProperties.length}</span> - Stays Available
+                  <span className="text-indigo-500 mr-1">{filteredProperties.length}</span> Stays Available
                 </span>
-                <h2 className={`text-xl md:text-2xl font-extrabold tracking-tight mt-0.5 transition-colors duration-300 ${
+                <h2 className={`text-xl md:text-2xl font-black uppercase tracking-tight mt-0.5 transition-colors duration-300 ${
                   darkMode ? 'text-slate-100' : 'text-slate-800'
                 }`}>
-                  Stays in Los Angeles
+                  Stays in Hyderabad 
                 </h2>
               </div>
             </div>
@@ -209,7 +201,7 @@ export default function PropertySearch({ darkMode }) {
                   <button 
                     key={filter.id}
                     onClick={() => toggleFilter(filter.id)}
-                    className={`text-xs font-semibold px-4 py-2 rounded-full border transition-all duration-200 ${
+                    className={`text-xs font-bold px-4 py-2 rounded-full border transition-all duration-200 ${
                       isActive 
                         ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' 
                         : darkMode
@@ -246,17 +238,17 @@ export default function PropertySearch({ darkMode }) {
                               : 'bg-white border-slate-100 hover:border-slate-200 hover:shadow-sm'
                         }`}
                       >
-                        <div className="w-full sm:w-44 h-40 rounded-xl overflow-hidden relative flex-shrink-0 bg-slate-800">
+                        <div className="w-full sm:w-40 h-32 rounded-xl overflow-hidden relative flex-shrink-0 bg-slate-800">
                           <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                         </div>
 
-                        <div className="flex flex-col justify-between py-1 flex-1">
+                        <div className="flex flex-col justify-between py-0.5 flex-1">
                           <div>
-                            <h3 className={`font-bold text-[15px] leading-snug line-clamp-2 mb-1.5 transition-colors duration-300 ${
+                            <h3 className={`font-bold text-sm uppercase leading-snug line-clamp-2 mb-1.5 transition-colors duration-300 ${
                               darkMode ? 'text-slate-100' : 'text-slate-800'
                             }`}>{item.title}</h3>
                             
-                            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 mb-3">
+                            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400 mb-2">
                               <div className="flex items-center text-amber-500 gap-0.5">
                                 <Star className="w-3.5 h-3.5 fill-current" />
                                 <span className={darkMode ? 'text-amber-400' : 'text-amber-500'}>{item.rating}</span>
@@ -265,14 +257,14 @@ export default function PropertySearch({ darkMode }) {
                               <span>{item.host}</span>
                             </div>
                             
-                            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-400 font-medium">
+                            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-400 font-semibold">
                               <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5 text-slate-500" /> {item.guests} guests</span>
                               <span className="flex items-center gap-1"><Bed className="w-3.5 h-3.5 text-slate-500" /> {item.bedrooms} bed</span>
                               <span className="flex items-center gap-1"><Bath className="w-3.5 h-3.5 text-slate-500" /> {item.bathrooms} bath</span>
                             </div>
                           </div>
 
-                          <div className={`mt-4 sm:mt-0 pt-3 border-t flex items-center justify-between text-xs font-bold text-indigo-400 ${
+                          <div className={`mt-3 sm:mt-0 pt-2.5 border-t flex items-center justify-between text-xs font-bold text-indigo-400 ${
                             darkMode ? 'border-slate-800' : 'border-slate-100'
                           }`}>
                             <div className="flex items-center gap-2">
@@ -307,36 +299,48 @@ export default function PropertySearch({ darkMode }) {
           </section>
 
           <section className={`hidden lg:block lg:col-span-7 relative h-[calc(100vh-120px)] overflow-hidden transition-colors duration-300 ${
-            darkMode ? 'bg-slate-950' : 'bg-[#cbd5e1]'
+            darkMode ? 'bg-slate-950' : 'bg-slate-100'
           }`}>
+            
             <div 
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-500"
-              style={{ 
-                backgroundImage: `url('https://api.mapbox.com/styles/v1/mapbox/${darkMode ? 'dark-v10' : 'light-v10'}/static/-118.2437,34.0522,${zoomLevel - 2},0/800x800?access_token=mock')`,
-              }}
+              className="absolute inset-0 transition-transform duration-500 ease-out"
+              style={{ transform: `scale(${1 + (zoomLevel - 13) * 0.08})` }}
             >
-              <div className={`absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:16px_16px]`} />
+              <div className={`absolute inset-0 transition-opacity duration-300 ${
+                darkMode ? 'opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)]' : 'opacity-40 bg-[radial-gradient(#4f46e5_0.7px,transparent_0.7px)]'
+              }`} style={{ backgroundSize: '24px 24px' }} />
+              
+              <div className={`absolute inset-0 transition-opacity duration-300 ${
+                darkMode ? 'opacity-[0.03] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)]' : 'opacity-[0.05] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)]'
+              }`} style={{ backgroundSize: '96px 96px' }} />
 
-              <div className="absolute top-[52%] left-[68%] -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full border-2 border-indigo-500/30 bg-indigo-500/5 pointer-events-none animate-[pulse_4s_infinite]" />
+              <svg className={`absolute inset-0 w-full h-full stroke-[1.5] fill-none transition-colors duration-300 ${
+                darkMode ? 'stroke-slate-900 text-slate-900/40' : 'stroke-slate-200/80 text-slate-200/20'
+              }`}>
+                <path d="M-100,200 C300,100 400,400 900,300" strokeWidth="24" className="fill-current" />
+                <path d="M100,-50 C200,300 600,200 800,900" strokeWidth="8" />
+                <path d="M-50,600 C400,500 300,800 1000,700" strokeWidth="12" />
+                <circle cx="55%" cy="45%" r="180" className={`stroke-[1] stroke-dashed ${darkMode ? 'stroke-indigo-500/10' : 'stroke-indigo-500/20'}`} />
+              </svg>
 
               {MAP_MARKERS.map((marker) => {
                 const isActiveListing = marker.id === selectedProperty;
-                const matchesFilterState = !filteredProperties.length || filteredProperties.some(p => p.id === marker.id) || marker.id > 3;
+                const parentPropertyExists = filteredProperties.some(p => p.id === marker.id);
 
                 return (
                   <button
                     key={marker.id}
                     onClick={() => {
-                      if (marker.id <= 3) setSelectedProperty(marker.id);
+                      if (marker.id <= INITIAL_PROPERTIES.length) setSelectedProperty(marker.id);
                     }}
                     style={{ top: marker.top, left: marker.left }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-md transition-all duration-300 transform hover:scale-110 ${
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 text-[11px] font-black tracking-tight px-2.5 py-1.5 rounded-xl shadow-lg transition-all duration-300 transform hover:scale-110 z-10 ${
                       isActiveListing 
-                        ? 'bg-indigo-600 text-white z-30 scale-110 ring-4 ring-indigo-600/20' 
+                        ? 'bg-indigo-600 text-white scale-110 ring-4 ring-indigo-500/30 z-30' 
                         : darkMode 
-                          ? 'bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white border border-slate-700'
-                          : 'bg-white text-slate-800 hover:bg-slate-50 z-10'
-                    } ${!matchesFilterState ? 'opacity-20 scale-90 pointer-events-none' : 'opacity-100'}`}
+                          ? 'bg-slate-900 text-slate-200 border border-slate-800 hover:bg-slate-800'
+                          : 'bg-white text-slate-800 border border-slate-200/60 hover:bg-slate-50'
+                    } ${!parentPropertyExists ? 'opacity-25 scale-90' : 'opacity-100'}`}
                   >
                     ${marker.price}
                   </button>
@@ -344,13 +348,16 @@ export default function PropertySearch({ darkMode }) {
               })}
 
               <AnimatePresence>
-                {activePreviewData && (
+                {activePreviewData && filteredProperties.some(p => p.id === selectedProperty) && (
                   <motion.div 
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    transition={{ type: "spring", damping: 22 }}
-                    className={`absolute top-[12%] left-[51%] rounded-2xl p-2 shadow-xl border max-w-[190px] z-40 transition-colors duration-300 ${
+                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                    style={{ 
+                      top: `calc(${MAP_MARKERS.find(m => m.id === selectedProperty)?.top || '50%'} - 130px)`, 
+                      left: MAP_MARKERS.find(m => m.id === selectedProperty)?.left || '50%' 
+                    }}
+                    className={`absolute -translate-x-1/2 rounded-2xl p-2 shadow-2xl border w-44 z-40 transition-colors duration-300 ${
                       darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
                     }`}
                   >
@@ -358,13 +365,12 @@ export default function PropertySearch({ darkMode }) {
                       <img src={activePreviewData.image} alt="" className="w-full h-full object-cover" />
                     </div>
                     <div className="px-1 pb-1">
-                      <p className={`text-[13px] font-black ${darkMode ? 'text-white' : 'text-slate-900'}`}>{activePreviewData.formattedPrice}</p>
-                      <p className="text-[10px] font-semibold text-slate-400 mt-0.5">
-                        {activePreviewData.beds} Beds <span className="mx-0.5">•</span> {activePreviewData.baths} Baths
+                      <p className={`text-xs font-black ${darkMode ? 'text-white' : 'text-slate-900'}`}>{activePreviewData.formattedPrice}</p>
+                      <p className="text-[10px] font-bold text-slate-400 mt-0.5 uppercase tracking-wide">
+                        {activePreviewData.beds} Beds <span className="mx-0.5 text-slate-600">•</span> {activePreviewData.baths} Baths
                       </p>
                     </div>
-                    {/* Anchoring geometric pointer tag clip */}
-                    <div className={`absolute bottom-0 left-1/3 -translate-x-1/2 translate-y-full w-0 h-0 border-x-8 border-x-transparent border-t-8 ${
+                    <div className={`absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-0 h-0 border-x-6 border-x-transparent border-t-6 ${
                       darkMode ? 'border-t-slate-900' : 'border-t-white'
                     }`} />
                   </motion.div>
@@ -372,17 +378,17 @@ export default function PropertySearch({ darkMode }) {
               </AnimatePresence>
             </div>
 
-            <div className={`absolute right-6 top-6 rounded-xl shadow-lg border flex flex-col overflow-hidden z-20 ${
+            <div className={`absolute right-6 bottom-6 rounded-xl shadow-xl border flex flex-col overflow-hidden z-20 ${
               darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
             }`}>
               <button 
-                onClick={() => setZoomLevel(p => Math.min(p + 1, 18))} 
+                onClick={() => setZoomLevel(p => Math.min(p + 1, 16))} 
                 className={`p-2.5 text-slate-400 transition-colors ${darkMode ? 'hover:bg-slate-800 hover:text-white border-b border-slate-800' : 'hover:bg-slate-50 hover:text-slate-600 border-b border-slate-100'}`}
               >
                 <Plus className="w-4 h-4" />
               </button>
               <button 
-                onClick={() => setZoomLevel(p => Math.max(p - 1, 10))} 
+                onClick={() => setZoomLevel(p => Math.max(p - 1, 11))} 
                 className={`p-2.5 text-slate-400 transition-colors ${darkMode ? 'hover:bg-slate-800 hover:text-white' : 'hover:bg-slate-50 hover:text-slate-600'}`}
               >
                 <Minus className="w-4 h-4" />

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Header from './components/Header';
 import Hero from './pages/Hero';
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
@@ -16,6 +18,17 @@ export default function App() {
       
       {/* 2. Pass down the state variables directly into your Hero layout block */}
       <Hero darkMode={darkMode} />
+
+        <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="light"
+      />
       
     </div>
   );

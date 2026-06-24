@@ -4,6 +4,7 @@ import {
   Mail, Phone, MapPin, ArrowUpRight, CheckCircle2, 
    Sparkles, Send 
 } from 'lucide-react';
+import { toast } from "react-toastify";
 
 export default function Footer() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -13,6 +14,7 @@ export default function Footer() {
     e.preventDefault();
     if (formData.name && formData.email) {
       setFormSubmitted(true);
+     toast.success("Data Submitted Successfully! Our team will respond shortly.")
     }
   };
 
@@ -68,7 +70,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-[10px] text-slate-500 uppercase tracking-wider">HQ Showroom</p>
-                  <p className="text-slate-400 font-medium">9200 Sunset Blvd, West Hollywood, CA 90069</p>
+                  <p className="text-slate-400 font-medium">Hitech City, Hyderabad</p>
                 </div>
               </div>
             </div>
@@ -85,7 +87,7 @@ export default function Footer() {
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-1">Full Name</label>
+                      <label className="flex text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-1">Full Name</label>
                       <input 
                         type="text" required placeholder="John Doe"
                         value={formData.name} onChange={(e) => setFormData(p => ({ ...p, name: e.target.value }))}
@@ -93,7 +95,7 @@ export default function Footer() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-1">Email Address</label>
+                      <label className="flex text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-1">Email Address</label>
                       <input 
                         type="email" required placeholder="john@example.com"
                         value={formData.email} onChange={(e) => setFormData(p => ({ ...p, email: e.target.value }))}
@@ -103,7 +105,7 @@ export default function Footer() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-1">Message</label>
+                    <label className="flex text-[11px] font-bold uppercase tracking-wider text-slate-400 pl-1">Message</label>
                     <textarea 
                       rows="3" required placeholder="Tell us about the property or portfolio layout you are pursuing..."
                       value={formData.message} onChange={(e) => setFormData(p => ({ ...p, message: e.target.value }))}
@@ -116,7 +118,7 @@ export default function Footer() {
                       type="submit"
                       className="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black pl-6 pr-5 py-3.5 rounded-xl shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2 transition-colors group"
                     >
-                      Submit Transmission
+                      Submit
                       <Send className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </button>
                   </div>
